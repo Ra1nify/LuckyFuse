@@ -1,0 +1,7 @@
+[submodule "libs/dexkit/DexKit"]
+	path = libs/dexkit/DexKit
+	url = https://github.com/LuckyPray/DexKit
+	branch = master
+[submodule "libs/shadowhook/ShadowHook"]
+	path = libs/shadowhook/ShadowHook
+	url = https://github.com/bytedance/android-inline-hook

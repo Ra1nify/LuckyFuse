@@ -1,0 +1,5 @@
+# DexKit consumer keep rules.
+# Keep JNI entry points and their descriptor classes.
+-keepclasseswithmembers,includedescriptorclasses class org.luckypray.dexkit.** {
+    native <methods>;
+}

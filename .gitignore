@@ -1,27 +1,34 @@
-# OS
-.DS_Store
-Thumbs.db
-desktop.ini
+# Gradle files
+.gradle/
+build/
 
-# Editors
-.vscode/
-.idea/
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log/OS Files
+*.log
+
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+output.json
+
+# IntelliJ
 *.iml
-*.swp
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
 
-# Jekyll / Pages
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-Gemfile.lock
+# Keystore files
+*.jks
+*.keystore
 
-# Node (if a docs site is added later)
-node_modules/
-dist/
-.cache/
+# Google Services (e.g. APIs or Firebase)
+google-services.json
 
-# Temp
-*.tmp
-*.bak
-*~
+# Local notes (not published)
+/dev
+/app/release
