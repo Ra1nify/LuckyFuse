@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Follows the system accent color (Monet) on Android 12+.
+      accent1_100 is a light tonal slot so the dark glyph stays legible on
+      both light and dark wallpapers while still tracking the user's accent hue.
+    -->
+    <color name="ic_launcher_background">@android:color/system_accent1_100</color>
+</resources>

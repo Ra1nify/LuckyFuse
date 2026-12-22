@@ -1,20 +1,16 @@
 # Virtual Tablet
 
-| Name| Contents |
+| Name | Contents |
 | --- | --- |
 | Package | `com.sunnysidesoft.VirtualTablet.lite` |
-| Source | [Google Play](https://play.google.com/store/apps/details?id=com.sunnysidesoft.VirtualTablet.lite) |
-| Tested version | 4.3.4 |
+| Tested version | [4.6.5 (56)](https://play.google.com/store/apps/details?id=com.sunnysidesoft.VirtualTablet.lite)|
 | Language | English · [简体中文](../zh-CN/virtual-tablet.md) |
-
----
 
 ## Features
 
-Lifetime Pro unlock
+- Premium unlock: injects a permanent `pro` entitlement into the RevenueCat entitlement map, verification marked verified.
 
----
+## Notes
 
-## FAQ
-
-N/A
+- Restart the app after switching.
+- Entitlement model only; account, receipt and purchase data untouched.

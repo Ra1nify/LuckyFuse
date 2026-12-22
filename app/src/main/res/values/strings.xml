@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">LuckyFuse</string>
+
+    <!-- Top-level navigation -->
+    <string name="nav_info">Info</string>
+    <string name="nav_detail">Detail</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="setting_theme_mode">Theme mode</string>
+
+    <string name="setting_color_source">Color source</string>
+    <string name="setting_color_system">System (Monet)</string>
+    <string name="setting_color_custom">Custom</string>
+
+    <string name="setting_palette_style">Palette style</string>
+    <string name="setting_palette_style_tonalspot">Tonal Spot</string>
+    <string name="setting_palette_style_neutral">Neutral</string>
+    <string name="setting_palette_style_vibrant">Vibrant</string>
+    <string name="setting_palette_style_expressive">Expressive</string>
+    <string name="setting_palette_style_monochrome">Monochrome</string>
+    <string name="setting_palette_style_fidelity">Fidelity</string>
+    <string name="setting_palette_style_rainbow">Rainbow</string>
+
+    <string name="setting_language_zh">简体中文</string>
+    <string name="setting_language_zh_tw">繁體中文 (台灣)</string>
+    <string name="setting_language_zh_hk">繁體中文 (香港)</string>
+    <string name="setting_language_ja">日本語</string>
+    <string name="setting_language_ko">한국어</string>
+    <string name="setting_language_fr">Français</string>
+    <string name="setting_language_en">English</string>
+    <string name="setting_log_level">Log level</string>
+    <string name="log_level_none">None</string>
+    <string name="log_level_error">Error</string>
+    <string name="log_level_warning">Warning</string>
+    <string name="log_level_debug">Debug</string>
+    <string name="log_level_info">Info</string>
+    <string name="color_hex_invalid">Invalid hex; format #RRGGBB</string>
+    <string name="color_hex_placeholder">#6750A4</string>
+    <string name="color_hex_label">Hex</string>
+
+    <!-- Info Screen -->
+    <string name="info_status_connected">Connected</string>
+    <string name="info_status_disconnected">Disconnected</string>
+    <string name="info_status_disconnected_desc">Xposed framework not detected</string>
+    <string name="info_scope_count">%d apps in scope</string>
+
+    <!-- Info Screen - root status -->
+    <string name="info_root_granted_title">Root granted</string>
+    <string name="info_root_granted_desc">LuckyFuse has root access</string>
+    <string name="info_root_denied_title">Root not granted</string>
+    <string name="info_root_denied_desc">LuckyFuse has no root access</string>
+    <string name="info_root_checking_title">Checking root</string>
+    <string name="info_root_checking_desc">Detecting root access</string>
+
+    <!-- Detail Screen -->
+    <string name="detail_empty">No apps in scope</string>
+
+    <!-- App Detail -->
+    <string name="nav_back">Back</string>
+
+    <!-- Hooked-target state (HookedTarget.State) -->
+    <string name="state_up_to_date">Active</string>
+    <string name="state_stale">Update</string>
+    <string name="state_reloading">Reloading</string>
+    <string name="state_failed">Failed</string>
+
+    <!-- App Detail - per-spec runtime hints -->
+    <string name="spec_status_stale">Outdated module</string>
+    <string name="spec_status_not_running">App not running; restart to apply</string>
+    <string name="action_reload">Reload</string>
+    <string name="action_restart">Restart app</string>
+    <string name="spec_status_failed">Reload failed</string>
+    <string name="restart_stopped">App stopped</string>
+    <string name="restart_failed">Restart failed</string>
+
+    <string name="card_add_cancel">Cancel</string>
+    <string name="card_add_confirm">Confirm</string>
+
+    <!-- VirtualTablet - Subscription Bypass -->
+    <string name="vt_subscription_bypass_enable">Enable subscription bypass</string>
+    <string name="vt_section_title">VirtualTablet premium unlock</string>
+
+    <!-- OPCamera Pro - feature-license bypass -->
+    <string name="opcamerapro_section_title">OPCamera Pro gate unlock</string>
+    <string name="opcamerapro_section_desc">Reports all gated features as granted</string>
+    <string name="opcamerapro_enable_hook">Enable gate unlock</string>
+    <string name="opcamerapro_activation_enable">Enable activation bypass</string>
+    <string name="opcamerapro_activation_desc">Accepts any non-empty activation code</string>
+    <string name="opcamerapro_activation_title">OPCamera Pro activation bypass</string>
+
+    <!-- Bilibili Mod Gate Bypass -->
+    <string name="bbshow_bypass_gate_title">Bypass level / VIP requirement</string>
+    <string name="bbshow_bypass_gate_summary">Lv4+ and active VIP checks always pass</string>
+    <string name="bbshow_syscall_hook_title">Syscall hook</string>
+    <string name="bbshow_syscall_hook_summary">Blocks native guard exit calls</string>
+
+    <!-- OShin -->
+    <string name="oshin_ad_block_title">Block ad injection</string>
+    <string name="oshin_ad_block_summary">Blocks ad SDKs, carousel banner and Umeng attribution</string>
+    <string name="oshin_privacy_tips">Device code = sha256(A|B)[:24]</string>
+    <string name="oshin_group_disguise">Information disguise</string>
+    <string name="oshin_item_widevine">Widevine ID</string>
+    <string name="oshin_item_coolapk">Coolapk verification</string>
+    <string name="oshin_restart_hint">Restart host to apply</string>
+    <string name="oshin_group_removal">Feature removal</string>
+    <string name="oshin_item_skip_setup">Skip first-run setup</string>
+    <string name="oshin_item_remove_community">Remove community</string>
+    <string name="oshin_item_remove_assistant">Remove AI assistant</string>
+    <string name="oshin_device_code_title">Device code (read-only)</string>
+    <string name="oshin_device_code_seg_a">Segment A · Widevine ID</string>
+    <string name="oshin_device_code_seg_b">Segment B · Android ID</string>
+    <string name="oshin_device_code_state_spoofed">Spoofed</string>
+    <string name="oshin_device_code_state_inherited">Inherited</string>
+    <string name="oshin_device_code_result">Result (first 24 hex chars)</string>
+    <string name="oshin_device_code_unavailable">System value present; no preview</string>
+    <string name="oshin_device_code_placeholder">4a59eb0089874b9a97cc8c42</string>
+    <string name="oshin_device_code_mode_override">Override</string>
+    <string name="oshin_device_code_mode_override_desc">Uses the code below</string>
+    <string name="oshin_device_code_mode_dynamic">Dynamic</string>
+    <string name="oshin_device_code_mode_dynamic_desc">Derived from segments A and B</string>
+    <string name="oshin_device_code_override_empty">Empty; uses system value</string>
+    <string name="oshin_field_android_id">Android ID</string>
+    <string name="oshin_field_mac">MAC address</string>
+    <string name="oshin_field_device_name">Device name</string>
+    <string name="oshin_field_serial">Serial number</string>
+    <string name="oshin_field_hint">Custom value</string>
+    <string name="oshin_field_invalid">Invalid format; uses default</string>
+    <string name="oshin_value_none">—</string>
+
+    <!-- Key gate (locked app pages: OPCamera Pro / OShin) -->
+    <string name="key_gate_title">Locked</string>
+    <string name="key_gate_summary">Enter passphrase to unlock</string>
+    <string name="key_gate_hint">Passphrase</string>
+</resources>

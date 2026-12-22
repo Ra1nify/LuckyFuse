@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup rules (ignored below API 31). The user DataStore holds page-unlock state
+     (unlocked_packages) and must never migrate to another device. -->
+<full-backup-content>
+    <exclude domain="file" path="datastore/user_preferences.preferences_pb" />
+</full-backup-content>

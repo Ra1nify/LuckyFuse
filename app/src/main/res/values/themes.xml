@@ -1,0 +1,5 @@
+<resources>
+
+    <!-- Platform parent: the UI is fully Compose, so no Views Material theme is needed. -->
+    <style name="Theme.LuckyFuse" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

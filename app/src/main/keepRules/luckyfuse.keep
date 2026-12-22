@@ -1,0 +1,109 @@
+# LuckyFuse R8 keep rules.
+
+# 1. libxposed entry points. The module class is loaded by name from java_init.list.
+-keep class io.github.ra1nify.luckyfuse.xposed.LuckyFuseModule { *; }
+-keepclassmembers class io.github.ra1nify.luckyfuse.xposed.LuckyFuseModule {
+    public <init>();
+}
+
+# Preserve framework callback names for any XposedModule subclass.
+-keep class * extends io.github.libxposed.api.XposedModule {
+    public <init>();
+    public void onModuleLoaded(...);
+    public boolean onHotReloading(...);
+    public void onHotReloaded(...);
+    public void onPackageReady(...);
+    public void onSystemServerStarting(...);
+    public void onSystemServerStarted(...);
+}
+
+# 2. SpecLoader entry classes are kept by the generated scope keep rules.
+
+# Keep the module package prefix stable.
+-repackageclasses 'io.github.ra1nify.luckyfuse'
+
+# Keep Android components.
+-keep public class * extends android.app.Activity {
+    public <init>(...);
+}
+-keep public class * extends android.app.Service {
+    public <init>(...);
+}
+
+# 4. Hook-side reflection bridges.
+-keepnames class io.github.ra1nify.luckyfuse.xposed.hooks.** { *; }
+-keepclassmembers class io.github.ra1nify.luckyfuse.xposed.hooks.** {
+    <fields>;
+    <methods>;
+}
+
+# 5. Kotlin metadata and reflection.
+-keep class kotlin.Metadata { *; }
+-keepclassmembers class **$WhenMappings {
+    <fields>;
+}
+-keepclassmembers class ** {
+    public static final ** INSTANCE;
+}
+-dontwarn kotlin.**
+-dontwarn kotlinx.**
+
+# 6. kotlinx.serialization.
+-keepattributes RuntimeVisibleAnnotations,AnnotationDefault,InnerClasses,Signature,*Annotation*
+-keepclassmembers class **$$serializer {
+    *** descriptor;
+}
+-keepclasseswithmembers class ** {
+    @kotlinx.serialization.Serializable <fields>;
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep,allowshrinking,allowobfuscation class ** implements kotlinx.serialization.KSerializer
+-if @kotlinx.serialization.Serializable class **
+-keepclassmembers class <1> {
+    static <1>$Companion Companion;
+}
+
+# 7. Compose. (No blanket runtime keep: R8 shrinks unused runtime classes like any library.)
+-keepclassmembers class ** {
+    @androidx.compose.runtime.Composable <methods>;
+}
+-keepclasseswithmembers class ** {
+    @androidx.compose.runtime.Composable <methods>;
+}
+
+# 8. Reflection, JNI, annotations and enums.
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+-keepclassmembers class * implements android.os.Parcelable {
+    public static final ** CREATOR;
+}
+-keepclassmembers class * implements java.io.Serializable {
+    static final long serialVersionUID;
+    private static final java.io.ObjectStreamField[] serialPersistentFields;
+    !static !transient <fields>;
+    private void writeObject(java.io.ObjectOutputStream);
+    private void readObject(java.io.ObjectInputStream);
+    java.lang.Object writeReplace();
+    java.lang.Object readResolve();
+}
+
+# 9. Third-party warnings.
+-dontwarn org.apache.commons.compress.**
+-dontwarn org.tukaani.xz.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.conscrypt.**
+-dontwarn org.openjsse.**
+-dontwarn javax.annotation.**
+-dontwarn javax.lang.model.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn org.checkerframework.**
+-dontwarn org.jetbrains.annotations.**
+-dontwarn java.lang.invoke.StringConcatFactory
+-dontwarn android.window.**
+-dontwarn com.google.protobuf.**
+-dontwarn org.luckypray.dexkit.**

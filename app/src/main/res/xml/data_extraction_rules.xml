@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Data extraction rules (API 31+). Exclude the user DataStore (page-unlock state
+     and preferences) from cloud backup and device transfer. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="datastore/user_preferences.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="datastore/user_preferences.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>
