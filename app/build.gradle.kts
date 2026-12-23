@@ -410,6 +410,19 @@ println(
         "debug=$debugVersionName($debugVersionCode)"
 )
 
+val releaseKeystorePath = System.getenv("KEYSTORE_FILE")?.trim()?.takeIf { it.isNotEmpty() }
+val releaseKeystoreFile = releaseKeystorePath?.let { file(it) }
+val releaseKeystorePassword = System.getenv("KEYSTORE_PASSWORD")
+val releaseKeyAlias = System.getenv("KEY_ALIAS")
+val releaseKeyPassword = System.getenv("KEY_PASSWORD")
+val hasReleaseSigning = releaseKeystoreFile?.isFile == true &&
+        !releaseKeystorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
+if (hasReleaseSigning) {
+    println("[LuckyFuse Signing] release signing enabled")
+}
+
 android {
     namespace = "io.github.ra1nify.luckyfuse"
     compileSdk = 37
@@ -434,6 +447,21 @@ android {
         buildConfigField("boolean", "SCOPE_OSHIN", scopeOShin.toString())
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            val keystoreFile = requireNotNull(releaseKeystoreFile)
+            val keystorePassword = requireNotNull(releaseKeystorePassword)
+            val keystoreAlias = requireNotNull(releaseKeyAlias)
+            val keystoreKeyPassword = requireNotNull(releaseKeyPassword)
+            create("release") {
+                storeFile = keystoreFile
+                storePassword = keystorePassword
+                keyAlias = keystoreAlias
+                keyPassword = keystoreKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             optimization {
@@ -447,6 +475,9 @@ android {
                 debugSymbolLevel = "NONE"
             }
             isDebuggable = false
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
     compileOptions {
